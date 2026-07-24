@@ -5,6 +5,7 @@ interface ICurrent {
   wind_kph: number;
   precip_mm: number;
   condition: ICondition;
+  is_day: number;
 }
 
 export default ICurrent;

@@ -1,0 +1,293 @@
+.weather-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  transition: background 1.2s ease;
+  background: linear-gradient(160deg, #4b6cb7 0%, #182848 100%);
+}
+
+.weather-bg--default {
+  background: linear-gradient(160deg, #4b6cb7 0%, #182848 100%);
+}
+
+.weather-bg--sunny {
+  background: linear-gradient(160deg, #56ccf2 0%, #2f80ed 45%, #f2994a 120%);
+}
+
+.weather-bg--clear-night {
+  background: linear-gradient(160deg, #0f2027 0%, #203a43 55%, #2c5364 100%);
+}
+
+.weather-bg--cloudy {
+  background: linear-gradient(160deg, #757f9a 0%, #d7dde8 100%);
+}
+
+.weather-bg--rainy {
+  background: linear-gradient(160deg, #3a6073 0%, #16222a 100%);
+}
+
+.weather-bg--thunder {
+  background: linear-gradient(160deg, #232526 0%, #0f2027 100%);
+}
+
+.weather-bg--snowy {
+  background: linear-gradient(160deg, #7c8ca1 0%, #e6dada 100%);
+}
+
+/* Sun */
+
+.sun {
+  position: absolute;
+  top: 10%;
+  right: 14%;
+  width: 140px;
+  height: 140px;
+}
+
+.sun-core {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6c8 0%, #ffd54f 55%, #ffb300 100%);
+  box-shadow: 0 0 90px 35px rgba(255, 213, 79, 0.55);
+  animation: sun-pulse 4s ease-in-out infinite;
+}
+
+.sun-rays {
+  position: absolute;
+  inset: -60px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    rgba(255, 213, 79, 0.28) 0deg 8deg,
+    transparent 8deg 20deg
+  );
+  animation: sun-rotate 50s linear infinite;
+}
+
+@keyframes sun-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+@keyframes sun-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Moon + stars */
+
+.moon {
+  position: absolute;
+  top: 12%;
+  right: 16%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #f4f6f0;
+  box-shadow:
+    -18px 8px 0 4px #182848 inset,
+    0 0 40px 10px rgba(244, 246, 240, 0.35);
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+  animation-name: twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Clouds */
+
+.clouds {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.cloud {
+  position: absolute;
+  left: -20%;
+  background: #fff;
+  border-radius: 50px;
+  animation-name: cloud-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloud::before {
+  width: 55%;
+  height: 170%;
+  top: -85%;
+  left: 12%;
+}
+
+.cloud::after {
+  width: 65%;
+  height: 190%;
+  top: -95%;
+  right: 8%;
+}
+
+@keyframes cloud-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(160vw);
+  }
+}
+
+/* Rain */
+
+.rain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.raindrop {
+  position: absolute;
+  top: -10%;
+  width: 2px;
+  height: 70px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(210, 230, 255, 0.7)
+  );
+  animation-name: rain-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes rain-fall {
+  0% {
+    transform: translateY(-10%) rotate(12deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(110vh) rotate(12deg);
+    opacity: 0.4;
+  }
+}
+
+/* Lightning */
+
+.lightning {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  animation: flash 7s infinite;
+}
+
+@keyframes flash {
+  0%,
+  96%,
+  100% {
+    opacity: 0;
+  }
+  97% {
+    opacity: 0.5;
+  }
+  97.5% {
+    opacity: 0.05;
+  }
+  98% {
+    opacity: 0.32;
+  }
+  98.5% {
+    opacity: 0;
+  }
+}
+
+/* Snow */
+
+.snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -5%;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.85;
+  animation-name: snow-fall;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translate(0, -10%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(20px, 55vh);
+  }
+  100% {
+    transform: translate(-10px, 110vh);
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sun-core,
+  .sun-rays,
+  .star,
+  .cloud,
+  .raindrop,
+  .snowflake,
+  .lightning {
+    animation: none !important;
+  }
+}

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import type { RootState } from '../../store.ts';
 import { useSelector, useDispatch } from 'react-redux';
 import { setSearchValue } from '../../feature/search/searchSlice.ts';
+import { setWeatherCondition } from '../../feature/weather/weatherSlice.ts';
 import axios from 'axios';
 import './banner.css';
 import IWeather from '../../interfaces/Weather.interface.ts'; // Import the Weather DTO
@@ -9,7 +10,7 @@ import Loader from '../Loader/loader.js';
 
 const Banner: React.FC = () => {
   const [weatherData, setWeatherData] = useState<IWeather | null>(null); // Type the state with Weather DTO
-  const search = useSelector((state: RootState) => state.search);
+  const search = useSelector((state: RootState) => state.search.search);
   const [searchVal, setSearchVal] = useState('Cottbus');
   const [loader, setLoader] = useState(true);
   const dispatch = useDispatch();
@@ -33,6 +34,13 @@ const Banner: React.FC = () => {
           return res;
         });
       setWeatherData(response.data);
+      dispatch(
+        setWeatherCondition({
+          code: response.data.current.condition.code,
+          text: response.data.current.condition.text,
+          isDay: response.data.current.is_day === 1,
+        })
+      );
     } catch (error) {
       console.error('Error fetching the weather data:', error);
       setLoader(true);

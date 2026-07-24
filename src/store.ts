@@ -1,8 +1,12 @@
 import { configureStore } from '@reduxjs/toolkit';
 import searchReducer from './feature/search/searchSlice.ts';
+import weatherReducer from './feature/weather/weatherSlice.ts';
 
 export const store = configureStore({
-  reducer: searchReducer,
+  reducer: {
+    search: searchReducer,
+    weather: weatherReducer,
+  },
 });
 
 // Infer the `RootState` and `AppDispatch` types from the store itself

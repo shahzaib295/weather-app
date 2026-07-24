@@ -4,11 +4,13 @@ import React from 'react';
 import Header from './components/Header/header';
 import Banner from './components/Banner/banner.tsx';
 import Forecast from './components/Forecast/forecast.tsx';
+import WeatherBackground from './components/WeatherBackground/weather-background.tsx';
 import './App.css';
 
 function App() {
   return (
     <div className="App">
+      <WeatherBackground />
       <Header />
       <Banner />
       <Forecast />

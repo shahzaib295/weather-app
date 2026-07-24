@@ -7,7 +7,7 @@ import ForecastItem from './forecast-item.tsx';
 import './forecast.css';
 
 const Forecast: React.FC = () => {
-  const search = useSelector((state: RootState) => state.search);
+  const search = useSelector((state: RootState) => state.search.search);
   const [forecasts, setForecasts] = useState<IForecast | null>(null);
 
   useEffect(() => {
