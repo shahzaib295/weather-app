@@ -40,7 +40,7 @@ const Forecast: React.FC = () => {
   return (
     <section className="forecast-section">
       <div className="container">
-        <h1 className="display-4 fw-bold text-white">5 Days Forecast</h1>
+        <h1 className="display-4 fw-bold text-white">Coming Days Forecast</h1>
         <div className="row">
           {forecastItems.map((forecast, index) => (
             <div key={index} className="col-md-2 m-2">

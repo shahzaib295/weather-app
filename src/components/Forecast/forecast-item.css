@@ -1,7 +1,69 @@
-.temperature-1 {
+.forecast-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 12px !important;
+}
+
+.forecast-day {
   font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #2f80ed;
+  background: rgba(47, 128, 237, 0.1);
+  padding: 4px 14px;
+  border-radius: 999px;
+  margin-bottom: 10px;
 }
 
 .forecast-icon {
-  width: 80px !important;
+  width: 64px !important;
+  height: 64px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+  margin: 2px 0 8px;
+}
+
+.forecast-condition {
+  font-size: 13px;
+  color: #666;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.forecast-temps {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  width: 100%;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.temp-max {
+  color: #eb5757;
+}
+
+.temp-min {
+  color: #2f80ed;
+}
+
+.temp-arrow {
+  font-size: 9px;
+  margin-right: 3px;
+  vertical-align: middle;
+}
+
+.temp-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(0, 0, 0, 0.1);
 }

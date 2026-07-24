@@ -21,18 +21,80 @@
 }
 
 .card {
-  background-color: #fff;
-  border-radius: 15px;
-  padding: 20px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 18px !important;
+  padding: 24px;
   text-align: center;
   margin-left: 0;
-  box-shadow: 0px 0px 8px 7px #00000033;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.25) !important;
+}
+
+.banner-text h1,
+.banner-text p {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
 }
 
 .banner-image {
   display: block; /* Ensure the banner image container takes up the full width */
   text-align: left; /* Align content to the left */
+}
+
+.search-row {
+  margin-bottom: 12px;
+}
+
+.search-input {
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 10px 14px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.search-input:focus {
+  border-color: #2f80ed;
+  box-shadow: 0 0 0 3px rgba(47, 128, 237, 0.15);
+  outline: none;
+}
+
+.search-btn {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 100px;
+  border: 1.5px solid #dee2e6;
+  background: rgba(255, 255, 255, 0.6);
+  color: #2f80ed;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.search-btn:hover {
+  background: #2f80ed;
+  border-color: #2f80ed;
+  color: #fff;
+  transform: scale(1.06);
+  box-shadow: 0 8px 20px rgba(47, 128, 237, 0.35);
+}
+
+.search-btn:active {
+  transform: scale(0.95);
 }
 
 .location {

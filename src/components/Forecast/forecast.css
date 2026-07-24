@@ -1,0 +1,9 @@
+.forecast-section {
+  padding: 40px 0 60px;
+}
+
+.forecast-section h1 {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+  margin-bottom: 28px;
+}
+
